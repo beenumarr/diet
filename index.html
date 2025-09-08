@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriAI | Smart Nutrition Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#8b5cf6',
+                        accent: '#10b981',
+                        dark: '#1e293b',
+                        light: '#f8fafc'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .meal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .chat-bubble {
+            border-radius: 1.25rem;
+        }
+    </style>
+</head>
+
+<body class="gradient-bg min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm fixed w-full z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i data-feather="activity" class="text-primary h-6 w-6"></i>
+                        <span class="ml-2 text-xl font-semibold text-dark">NutriAI</span>
+                    </div>
+                </div>
+                <div class="hidden md:ml-6 md:flex md:items-center md:space-x-8">
+                    <a href="index.html"
+                        class="text-primary px-3 py-2 rounded-md text-sm font-medium border-b-2 border-primary">Dashboard</a>
+                    <a href="chat.html"
+                        class="text-gray-500 hover:text-dark px-3 py-2 rounded-md text-sm font-medium">Chat</a>
+                    <a href="profile.html"
+                        class="text-gray-500 hover:text-dark px-3 py-2 rounded-md text-sm font-medium">Profile</a>
+                    <a href="#" class="text-gray-500 hover:text-dark px-3 py-2 rounded-md text-sm font-medium">About</a>
+                </div>
+                <div class="flex items-center md:hidden">
+                    <button type="button"
+                        class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-dark hover:bg-gray-100 focus:outline-none">
+                        <i data-feather="menu" class="h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Welcome Banner -->
+            <div class="bg-white rounded-xl shadow-sm p-6 mb-8" data-aos="fade-down">
+                <div class="flex flex-col md:flex-row items-center justify-between">
+                    <div>
+                        <h1 class="text-2xl font-bold text-dark">Welcome back, Alex!</h1>
+                        <p class="text-gray-500 mt-1">Here's your personalized meal plan for today</p>
+                    </div>
+                    <div class="mt-4 md:mt-0 flex items-center">
+                        <i data-feather="map-pin" class="text-primary mr-2"></i>
+                        <span class="text-gray-700">Detected location: New York, USA</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daily Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+                <div class="bg-white rounded-xl shadow-sm p-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-lg bg-indigo-50">
+                            <i data-feather="target" class="text-primary"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-500">Daily Goal</p>
+                            <p class="text-lg font-semibold text-dark">2,200 kcal</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm p-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-lg bg-green-50">
+                            <i data-feather="check-circle" class="text-accent"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-500">Consumed</p>
+                            <p class="text-lg font-semibold text-dark">1,450 kcal</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm p-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-lg bg-purple-50">
+                            <i data-feather="activity" class="text-secondary"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-500">Macros</p>
+                            <p class="text-lg font-semibold text-dark">40C/30P/30F</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm p-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-lg bg-blue-50">
+                            <i data-feather="droplet" class="text-blue-500"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-500">Water</p>
+                            <p class="text-lg font-semibold text-dark">2.1L / 3L</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Meal Plan Section -->
+            <h2 class="text-xl font-bold text-dark mb-4" data-aos="fade-down">Today's Meal Plan</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <!-- Breakfast Card -->
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden transition-all duration-300 meal-card"
+                    data-aos="zoom-in">
+                    <div class="p-5">
+                        <div class="flex items-center mb-3">
+                            <div class="p-2 rounded-lg bg-yellow-50 mr-3">
+                                <i data-feather="sun" class="text-yellow-500"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold text-dark">Breakfast</h3>
+                        </div>
+                        <img src="http://static.photos/food/640x360/101" alt="Breakfast"
+                            class="w-full h-40 object-cover rounded-lg mb-3">
+                        <h4 class="font-medium text-dark mb-1">Avocado Toast with Eggs</h4>
+                        <p class="text-sm text-gray-500 mb-3">Whole grain bread, avocado, poached eggs, cherry tomatoes
+                        </p>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-500">450 kcal</span>
+                            <span class="text-gray-500">45C • 20P • 25F</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lunch Card -->
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden transition-all duration-300 meal-card"
+                    data-aos="zoom-in" data-aos-delay="100">
+                    <div class="p-5">
+                        <div class="flex items-center mb-3">
+                            <div class="p-2 rounded-lg bg-orange-50 mr-3">
+                                <i data-feather="clock" class="text-orange-500"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold text-dark">Lunch</h3>
+                        </div>
+                        <img src="http://static.photos/food/640x360/102" alt="Lunch"
+                            class="w-full h-40 object-cover rounded-lg mb-3">
+                        <h4 class="font-medium text-dark mb-1">Grilled Chicken Salad</h4>
+                        <p class="text-sm text-gray-500 mb-3">Mixed greens, grilled chicken, quinoa, feta, balsamic</p>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-500">550 kcal</span>
+                            <span class="text-gray-500">30C • 45P • 25F</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dinner Card -->
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden transition-all duration-300 meal-card"
+                    data-aos="zoom-in" data-aos-delay="200">
+                    <div class="p-5">
+                        <div class="flex items-center mb-3">
+                            <div class="p-2 rounded-lg bg-blue-50 mr-3">
+                                <i data-feather="moon" class="text-blue-500"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold text-dark">Dinner</h3>
+                        </div>
+                        <img src="http://static.photos/food/640x360/103" alt="Dinner"
+                            class="w-full h-40 object-cover rounded-lg mb-3">
+                        <h4 class="font-medium text-dark mb-1">Salmon with Vegetables</h4>
+                        <p class="text-sm text-gray-500 mb-3">Grilled salmon, roasted sweet potatoes, asparagus</p>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-500">500 kcal</span>
+                            <span class="text-gray-500">25C • 40P • 35F</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Snacks Card -->
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden transition-all duration-300 meal-card"
+                    data-aos="zoom-in" data-aos-delay="300">
+                    <div class="p-5">
+                        <div class="flex items-center mb-3">
+                            <div class="p-2 rounded-lg bg-green-50 mr-3">
+                                <i data-feather="coffee" class="text-green-500"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold text-dark">Snacks</h3>
+                        </div>
+                        <img src="http://static.photos/food/640x360/104" alt="Snacks"
+                            class="w-full h-40 object-cover rounded-lg mb-3">
+                        <h4 class="font-medium text-dark mb-1">Greek Yogurt & Berries</h4>
+                        <p class="text-sm text-gray-500 mb-3">Greek yogurt, mixed berries, chia seeds, honey</p>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-500">300 kcal</span>
+                            <span class="text-gray-500">20C • 15P • 15F</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Chat Section -->
+            <div class="bg-white rounded-xl shadow-sm p-6 mb-8" data-aos="fade-up">
+                <div class="flex items-center mb-4">
+                    <i data-feather="message-square" class="text-primary mr-2"></i>
+                    <h2 class="text-xl font-bold text-dark">NutriAI Assistant</h2>
+                </div>
+                <div class="bg-gray-50 rounded-lg p-4 h-64 overflow-y-auto mb-4">
+                    <!-- Chat messages -->
+                    <div class="flex mb-3">
+                        <div class="bg-primary text-white p-3 rounded-xl chat-bubble max-w-xs md:max-w-md">
+                            <p>Hello! I'm your NutriAI assistant. How can I help with your nutrition questions today?
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex mb-3 justify-end">
+                        <div class="bg-gray-200 text-dark p-3 rounded-xl chat-bubble max-w-xs md:max-w-md">
+                            <p>What are some high-protein breakfast options?</p>
+                        </div>
+                    </div>
+                    <div class="flex mb-3">
+                        <div class="bg-primary text-white p-3 rounded-xl chat-bubble max-w-xs md:max-w-md">
+                            <p>Great question! Here are 3 high-protein breakfast ideas: 1) Greek yogurt with nuts and
+                                seeds, 2) Scrambled eggs with spinach, 3) Protein smoothie with banana and peanut
+                                butter.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex">
+                    <input type="text" placeholder="Ask me anything about nutrition..."
+                        class="flex-grow px-4 py-2 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                    <button class="bg-primary text-white px-4 py-2 rounded-r-lg hover:bg-indigo-600 transition-colors">
+                        <i data-feather="send"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white py-6 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <i data-feather="activity" class="text-primary h-5 w-5"></i>
+                    <span class="ml-2 text-lg font-semibold text-dark">NutriAI</span>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-500 hover:text-dark">Privacy</a>
+                    <a href="#" class="text-gray-500 hover:text-dark">Terms</a>
+                    <a href="#" class="text-gray-500 hover:text-dark">Contact</a>
+                </div>
+            </div>
+            <p class="text-center md:text-left text-gray-500 text-sm mt-4">© 2023 NutriAI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>AOS.init();</script>
+    <script>feather.replace();</script>
+</body>
+
+</html>

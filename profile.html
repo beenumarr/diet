@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | NutriAI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+
+<body class="gradient-bg min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm fixed w-full z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i data-feather="activity" class="text-primary h-6 w-6"></i>
+                        <span class="ml-2 text-xl font-semibold text-dark">NutriAI</span>
+                    </div>
+                </div>
+                <div class="hidden md:ml-6 md:flex md:items-center md:space-x-8">
+                    <a href="index.html"
+                        class="text-primary px-3 py-2 rounded-md text-sm font-medium border-b-2 border-primary">Dashboard</a>
+                    <a href="chat.html"
+                        class="text-gray-500 hover:text-dark px-3 py-2 rounded-md text-sm font-medium">Chat</a>
+                    <a href="profile.html"
+                        class="text-gray-500 hover:text-dark px-3 py-2 rounded-md text-sm font-medium">Profile</a>
+                    <a href="#" class="text-gray-500 hover:text-dark px-3 py-2 rounded-md text-sm font-medium">About</a>
+                </div>
+                <div class="flex items-center md:hidden">
+                    <button type="button"
+                        class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-dark hover:bg-gray-100 focus:outline-none">
+                        <i data-feather="menu" class="h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="pt-16 pb-12">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Profile Header -->
+            <div class="bg-white rounded-xl shadow-sm p-6 mb-8" data-aos="fade-down">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="mb-4 md:mb-0 md:mr-6">
+                        <img src="http://static.photos/people/200x200/101" alt="Profile"
+                            class="profile-pic rounded-full border-4 border-white shadow">
+                    </div>
+                    <div class="text-center md:text-left">
+                        <h1 class="text-2xl font-bold text-dark">Alex Johnson</h1>
+                        <p class="text-gray-500">Premium Member</p>
+                        <div class="flex justify-center md:justify-start mt-2">
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full mr-2">Active</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">New York, USA</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 md:mt-0 md:ml-auto">
+                        <button
+                            class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-indigo-600 transition-colors flex items-center">
+                            <i data-feather="edit" class="mr-2"></i> Edit Profile
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Sections -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Personal Info -->
+                <div class="bg-white rounded-xl shadow-sm p-6" data-aos="fade-right">
+                    <div class="flex items-center mb-4">
+                        <i data-feather="user" class="text-primary mr-2"></i>
+                        <h2 class="text-lg font-semibold text-dark">Personal Information</h2>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">Age</label>
+                            <p class="mt-1 text-sm text-dark">32 years</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">Gender</label>
+                            <p class="mt-1 text-sm text-dark">Male</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">Height</label>
+                            <p class="mt-1 text-sm text-dark">175 cm (5'9")</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">Weight</label>
+                            <p class="mt-1 text-sm text-dark">70 kg (154 lbs)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Health Goals -->
+                <div class="bg-white rounded-xl shadow-sm p-6" data-aos="fade-left">
+                    <div class="flex items-center mb-4">
+                        <i data-feather="target" class="text-primary mr-2"></i>
+                        <h2 class="text-lg font-semibold text-dark">Health Goals</h2>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">Primary Goal</label>
+                            <p class="mt-1 text-sm text-dark">Weight Maintenance</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">Activity Level</label>
+                            <p class="mt-1 text-sm text-dark">Moderately Active (3-5 workouts/week)</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">Dietary Preference</label>
+                            <p class="mt-1 text-sm text-dark">Flexitarian</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">Allergies/Restrictions</label>
+                            <p class="mt-1 text-sm text-dark">None</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nutrition Settings -->
+                <div class="bg-white rounded-xl shadow-sm p-6" data-aos="fade-right">
+                    <div class="flex items-center mb-4">
+                        <i data-feather="settings" class="text-primary mr-2"></i>
+                        <h2 class="text-lg font-semibold text-dark">Nutrition Settings</h2>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">Daily Calorie Target</label>
+                            <p class="mt-1 text-sm text-dark">2,200 kcal</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">Macronutrient Split</label>
+                            <p class="mt-1 text-sm text-dark">40% Carbs, 30% Protein, 30% Fat</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">Meals Per Day</label>
+                            <p class="mt-1 text-sm text-dark">3 meals + 2 snacks</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">Water Goal</label>
+                            <p class="mt-1 text-sm text-dark">3 liters/day</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Location Settings -->
+                <div class="bg-white rounded-xl shadow-sm p-6" data-aos="fade-left">
+                    <div class="flex items-center mb-4">
+                        <i data-feather="map-pin" class="text-primary mr-2"></i>
+                        <h2 class="text-lg font-semibold text-dark">Location Settings</h2>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">Country</label>
+                            <p class="mt-1 text-sm text-dark">United States</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">Region</label>
+                            <p class="mt-1 text-sm text-dark">Northeast</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">City</label>
+                            <p class="mt-1 text-sm text-dark">New York</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">Auto-detect Location</label>
+                            <p class="mt-1 text-sm text-dark">Enabled</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account Actions -->
+            <div class="mt-6 bg-white rounded-xl shadow-sm p-6" data-aos="fade-up">
+                <div class="flex items-center mb-4">
+                    <i data-feather="shield" class="text-primary mr-2"></i>
+                    <h2 class="text-lg font-semibold text-dark">Account</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <button
+                        class="flex items-center justify-between p-3 border border-gray-200 rounded-lg hover:bg-gray-50">
+                        <div class="flex items-center">
+                            <i data-feather="key" class="text-gray-500 mr-3"></i>
+                            <span class="text-sm font-medium text-dark">Change Password</span>
+                        </div>
+                        <i data-feather="chevron-right" class="text-gray-400"></i>
+                    </button>
+                    <button
+                        class="flex items-center justify-between p-3 border border-gray-200 rounded-lg hover:bg-gray-50">
+                        <div class="flex items-center">
+                            <i data-feather="bell" class="text-gray-500 mr-3"></i>
+                            <span class="text-sm font-medium text-dark">Notification Settings</span>
+                        </div>
+                        <i data-feather="chevron-right" class="text-gray-400"></i>
+                    </button>
+                    <button
+                        class="flex items-center justify-between p-3 border border-gray-200 rounded-lg hover:bg-gray-50">
+                        <div class="flex items-center">
+                            <i data-feather="help-circle" class="text-gray-500 mr-3"></i>
+                            <span class="text-sm font-medium text-dark">Help & Support</span>
+                        </div>
+                        <i data-feather="chevron-right" class="text-gray-400"></i>
+                    </button>
+                    <button
+                        class="flex items-center justify-between p-3 border border-red-200 rounded-lg hover:bg-red-50">
+                        <div class="flex items-center">
+                            <i data-feather="log-out" class="text-red-500 mr-3"></i>
+                            <span class="text-sm font-medium text-red-600">Sign Out</span>
+                        </div>
+                        <i data-feather="chevron-right" class="text-red-400"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white py-6 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <i data-feather="activity" class="text-primary h-5 w-5"></i>
+                    <span class="ml-2 text-lg font-semibold text-dark">NutriAI</span>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-500 hover:text-dark">Privacy</a>
+                    <a href="#" class="text-gray-500 hover:text-dark">Terms</a>
+                    <a href="#" class="text-gray-500 hover:text-dark">Contact</a>
+                </div>
+            </div>
+            <p class="text-center md:text-left text-gray-500 text-sm mt-4">© 2023 NutriAI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>AOS.init();</script>
+    <script>feather.replace();</script>
+</body>
+
+</html>
